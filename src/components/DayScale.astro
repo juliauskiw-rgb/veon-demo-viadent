@@ -1,0 +1,20 @@
+---
+// "Сьогодні": the working day 08:00–20:00 with the elapsed part and a "now" marker (Europe/Kyiv).
+// Without JS: the static week line. The marker slides in once (transform only); reduced motion puts it in place.
+import { hoursLine } from "../data/clinic";
+const ticks = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"];
+---
+<div class="today" data-today>
+  <p class="today__status">
+    <span class="today__label">Сьогодні</span>
+    <span class="today__state" data-today-state>{hoursLine}</span>
+  </p>
+  <div class="today__track" aria-hidden="true">
+    <div class="today__rail">
+      <div class="today__open" data-today-open></div>
+      <div class="today__past" data-today-past></div>
+    </div>
+    <div class="today__now" data-today-now hidden><span class="today__dot"></span></div>
+  </div>
+  <p class="today__ticks" aria-hidden="true">{ticks.map((t) => <span>{t}</span>)}</p>
+</div>

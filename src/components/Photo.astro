@@ -1,0 +1,20 @@
+---
+// Client photo from public/img (prepared by scripts/prepare-images.mjs): WebP srcset with fixed intrinsic size.
+interface Props { name: string; widths: number[]; ratio: number; alt: string; sizes: string; class?: string; eager?: boolean; }
+const { name, widths, ratio, alt, sizes, class: cls, eager = false } = Astro.props;
+const largest = widths[widths.length - 1];
+const mid = widths[Math.min(1, widths.length - 1)];
+const srcset = widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(", ");
+---
+<img
+  class={cls}
+  src={`/img/${name}-${mid}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={largest}
+  height={Math.round(largest / ratio)}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={eager ? "high" : undefined}
+/>

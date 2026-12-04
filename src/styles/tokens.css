@@ -1,0 +1,85 @@
+/* Hallmark · shape: typographic hero + day-scale signature, mosaic, two full-bleed signature fields, table, grid, reviews, contact close · genre: editorial · theme: custom · job: book · idea: "лікування, виміряне в годинах і днях: справжні цифри часу й ціни — головна графіка" · vibe: "точно, тепло, по-сімейному, без обіцянок, цифрами"
+ * paper: #F6F3F4 · surface: absolute (#FFFFFF із палітри концепції: картки, поля форми, текст на бордовому) · accent: #8E1C52 (бренд) + #F0B44C (час) · display: Gloock (цифри, латиниця) + Oranienbaum (кирилиця) · body: Onest · hero: типографський H1 + шкала робочого дня «сьогодні» з маркером «зараз» і кнопкою з номером · nav: світла фіксована шапка, 6 якорів, номер, «Записатися»; на телефоні tel + меню + нижня панель · footer: світлий, 3 колонки · imagery: client photos · signature: шкала «сьогодні», погодинна ціна сну на нічному полі, календар «день 1 … день 6» на бордовому
+ * axes: light/high-contrast-serif/chromatic-magenta · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (imagery), фото лікарів і кабінетів — лише матеріали клієнта, без накладань; решту несе типографіка цифр */
+/* Hallmark · deviation · Gloock не має кирилиці (fontsource і Google Fonts: лише latin, latin-ext, cyrillic-ext із ₴) · цифри, ₴ і латиниця лишаються в Gloock, кириличні літери заголовків — Oranienbaum (висококонтрастна антиква з кирилицею, OFL, theme.mjs check --face: clear); потребує запису в decisions.md */
+/* Hallmark · waive 7b · --color-surface і --color-on-primary = #FFFFFF · білий входить у затверджену палітру concept.md (veon-concept colors, «surface #FFFFFF», «on-primary #FFFFFF 8,61:1»); фон сторінки вже тонований #F6F3F4 */
+/* Hallmark · answer F4 · кілька заливних кнопок · концепція: одна головна дія на блок, на нічному полі бурштинова, на бордовому біла; у кожному екрані одна заливна кнопка */
+/* Hallmark · answer F5 · .icon-btn · кругла кнопка tel: у мобільній шапці прямо задана в concept.md і ux/demo-home.md п. 6 (дзвінок одним дотиком) */
+/* Client design tokens: from design/concept.md (veon-concept: colors #F6F3F4, #1E0E17, #5E4A55, #8E1C52, #22101B, #F0B44C, #FFFFFF; fonts Gloock, Onest). */
+:root {
+  /* colour roles */
+  --color-bg: #F6F3F4;
+  --color-surface: #FFFFFF;
+  --color-text: #1E0E17;
+  --color-muted: #5E4A55;
+  --color-primary: #8E1C52;
+  --color-primary-hover: #82194B;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-muted: #F1DCE6;
+  --color-primary-line: #A94677;
+  --color-primary-deep: #7A1746;
+  --color-night: #22101B;
+  --color-night-raised: #2E1825;
+  --color-night-line: #4A3040;
+  --color-on-night: #F4EAEF;
+  --color-on-night-muted: #B9A7B1;
+  --color-time: #F0B44C;
+  --color-time-hover: #E5A238;
+  --color-on-time: #22101B;
+  --color-border: #E2D6DC;
+  --color-field-border: #85707B;
+  --color-tint: #EFE6EA;
+  --color-past: #D9C3CE;
+  --color-accent: #8E1C52; /* focus ring on light */
+  --color-focus-dark: #F0B44C; /* focus ring on night and primary fields */
+
+  /* type */
+  --font-display: "Gloock", "Oranienbaum", Georgia, serif;
+  --font-display-mixed: "Oranienbaum", Georgia, serif; /* digits inside a Cyrillic display phrase («5–6 днів», «День 2»): one face for the whole phrase */
+  --font-body: "Onest Variable", "Onest", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-27: 1.6875rem;
+  --fs-34: 2.125rem;
+  --fs-53: 3.3125rem;
+  --fs-72: 4.5rem;
+  --fs-h1: clamp(2.375rem, 1.55rem + 3.3vw, 4.5rem);
+  --fs-h2: clamp(1.875rem, 1.35rem + 2.1vw, 3.3125rem);
+  --fs-num-xl: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
+  --lh-tight: 1.08;
+  --lh-head: 1.14;
+  --lh-text: 1.55;
+
+  /* space: 8/16/24/40/64/104 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --section-y: clamp(4rem, 2.6rem + 5.6vw, 6.5rem);
+  --space: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --container: 1200px;
+  --gutter: 1.5rem;
+
+  /* shape and chrome */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --line: 1px;
+  --header-h: 60px;
+  --bar-h: 64px;
+  --btn-h: 56px;
+  --tap: 44px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-state: 240ms;
+  --dur-scale: 700ms;
+}
+@media (min-width: 768px) {
+  :root { --header-h: 72px; --btn-h: 52px; }
+}
