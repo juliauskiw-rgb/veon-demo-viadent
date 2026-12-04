@@ -10,6 +10,7 @@ import {
   phones, email, address, mapUrl, socials, hours, hoursLine, nav,
   doctors, doctorGroups, firstVisit, priceTabs,
 } from "../data/clinic";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 
 const title = "Стоматологія ViaDent, Івано-Франківськ: лікування уві сні";
 const description = "ViaDent в Івано-Франківську: лікування дітей і дорослих уві сні з анестезіологом, імплантація з протезом за 5–6 робочих днів, власний 3D-томограф.";
@@ -50,7 +51,7 @@ const jsonLd = {
   <header slot="header" class="site-header" data-rec="R-002,R-003,R-006,R-008,SEO-R008,SEO-R009,M-R001">
     <div class="container site-header__bar">
       <a class="site-header__logo" href="#top" aria-label="ViaDent, на початок сторінки">
-        <img src="/img/logo-280.webp" srcset="/img/logo-280.webp 280w, /img/logo-560.webp 560w" sizes="154px" width="280" height="80" alt="ViaDent, стоматологічний центр" />
+        <img src={`${B}/img/logo-280.webp`} srcset={`${B}/img/logo-280.webp 280w, ${B}/img/logo-560.webp 560w`} sizes="154px" width="280" height="80" alt="ViaDent, стоматологічний центр" />
       </a>
       <nav class="site-nav" aria-label="Розділи сторінки">
         <ul class="site-nav__list" role="list">
@@ -485,7 +486,7 @@ const jsonLd = {
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <a href="#top" aria-label="ViaDent, на початок сторінки"><img src="/img/logo-280.webp" srcset="/img/logo-280.webp 280w, /img/logo-560.webp 560w" sizes="154px" width="280" height="80" alt="ViaDent" loading="lazy" /></a>
+          <a href="#top" aria-label="ViaDent, на початок сторінки"><img src={`${B}/img/logo-280.webp`} srcset={`${B}/img/logo-280.webp 280w, ${B}/img/logo-560.webp 560w`} sizes="154px" width="280" height="80" alt="ViaDent" loading="lazy" /></a>
           <p class="muted">Стоматологічний центр для дітей і дорослих, Івано-Франківськ.</p>
         </div>
         <div>
